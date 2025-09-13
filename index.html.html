@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VOLTRA iQ - المقاولات الكهربائية</title>
+  <style>
+    :root{
+      --bg:#061527; --card:#0b2840; --accent:#1fb6ff; --accent-2:#1fb6ff; --muted:#9bb0c3; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,var(--bg),#021222); color:#e6f3ff; -webkit-font-smoothing:antialiased}
+    .container{max-width:var(--max-w); margin:0 auto; padding:28px}
+
+    /* NAV */
+    header{position:fixed; inset:0 0 auto 0; z-index:60;}
+    nav{backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(11,40,64,0.6), rgba(11,40,64,0.35)); padding:12px 18px; border-radius:12px; margin:12px; box-shadow:0 6px 20px rgba(2,8,20,0.6)}
+    .nav-inner{display:flex; gap:12px; align-items:center; justify-content:space-between; max-width:var(--max-w); margin:0 auto}
+    .brand{display:flex; gap:12px; align-items:center; font-weight:bold;}
+    .brand h1{font-size:1.5rem; margin:0; color:var(--accent); letter-spacing:2px; text-shadow: 2px 2px 5px rgba(0,0,0,0.7);}
+    .brand small{display:block; font-size:11px; color:var(--muted); margin-top:2px}
+    .nav-links{display:flex; gap:10px; align-items:center}
+    .nav-links a{color:#dff3ff; text-decoration:none; padding:8px 12px; border-radius:10px; font-weight:600}
+    .nav-links a:hover{background:rgba(255,255,255,0.04)}
+    .cta{background:linear-gradient(90deg,var(--accent), #33cfff); color:#04122b; padding:8px 14px; border-radius:10px; font-weight:700}
+
+    /* HERO */
+    .hero{min-height:78vh; display:grid; grid-template-columns:1fr; align-items:center; padding-top:110px}
+    .hero-grid{display:flex; gap:28px; align-items:center; flex-wrap:wrap}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:20px; padding:28px; box-shadow: 0 12px 30px rgba(3,8,20,0.6); flex:1}
+    .logo-wrap{display:flex; align-items:center; gap:20px}
+    .hero-title{font-size:2.5rem; margin:0 0 6px; color:var(--accent); font-weight:bold; text-shadow:2px 2px 5px rgba(0,0,0,0.7);}
+    .hero-lead{color:var(--muted); margin:0 0 12px}
+    .features{display:flex; gap:12px; flex-wrap:wrap}
+    .feature{background:var(--glass); padding:10px 12px; border-radius:12px; font-weight:600; color: #dbeeff}
+
+    /* SECTIONS */
+    section{margin:36px 0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:22px; border-radius:16px; box-shadow:0 10px 30px rgba(2,8,20,0.5)}
+    h2{margin:0 0 12px}
+    p{color:var(--muted); line-height:1.7}
+
+    /* SERVICES */
+    .services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+    .svc{padding:16px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+    .svc h3{margin:0 0 8px}
+    .svc p{margin:0; color:var(--muted)}
+
+    /* CONTACT */
+    .contact-grid{display:grid; grid-template-columns:1fr 340px; gap:18px}
+    .contact-info{display:flex; flex-direction:column; gap:10px}
+    .socials{display:flex; gap:8px}
+    .socials a{display:inline-block; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.02); text-decoration:none; color:var(--muted)}
+    form input, form textarea{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color: #eaf6ff}
+    form button{margin-top:8px; padding:12px; border-radius:10px; border:none; background:linear-gradient(90deg,var(--accent-2), var(--accent)); color:#04122b; font-weight:700}
+
+    /* FOOTER */
+    footer{opacity:0.9; color:var(--muted); text-align:center; margin:28px 0}
+
+    /* RESPONSIVE */
+    @media (max-width:860px){
+      .contact-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+
+    /* small animations */
+    .reveal{opacity:0; transform:translateY(8px); transition:all 700ms cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1; transform:none}
+
+    /* floating phone */
+    .float-phone{position:fixed; left:18px; bottom:18px; background:linear-gradient(90deg,var(--accent), #33cfff); color:#04122b; padding:12px 14px; border-radius:999px; box-shadow:0 10px 30px rgba(1,8,20,0.5); font-weight:800; z-index:80}
+  </style>
+</head>
+<body>
+  <header>
+    <nav role="navigation">
+      <div class="nav-inner">
+        <div class="brand">
+          <h1>VOLTRA IQ</h1>
+          <small>Electrical Contracting Solutions</small>
+        </div>
+        <div class="nav-links" aria-hidden>
+          <a href="#home">الرئيسية</a>
+          <a href="#about">من نحن</a>
+          <a href="#services">الخدمات</a>
+          <a href="#contact" class="cta">تواصل معنا</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-grid">
+        <div class="hero-card reveal">
+          <div class="logo-wrap">
+            <div>
+              <h2 class="hero-title">VOLTRA IQ</h2>
+              <p class="hero-lead">نحن شركة متخصصة في المقاولات الكهربائية — حلول موثوقة وتنفيذ احترافي.</p>
+              <div class="features">
+                <div class="feature">تأسيسات كهربائية</div>
+                <div class="feature">لوحات السيطرة والتحكم </div>
+                <div class="feature">صيانة واحترافية</div>
+                <div class="feature">الواح شمسية </div>
+                <div class="feature">أنظمة مراقبة وانذار </div>
+                <div class="feature">الأتمتة الذكية للمنازل والمكاتب</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h2>خدمات سريعة واحترافية</h2>
+          <p>نقدّم مجموعة متكاملة من أعمال المقاولات الكهربائية للمشاريع السكنية، التجارية والصناعية مع التركيز على الأمان وجودة التنفيذ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card reveal">
+      <h2>من نحن</h2>
+      <p>نحن شركة متخصصة في <strong>المقاولات الكهربائية</strong>، نعمل على تنفيذ كافة الأعمال الكهربائية بجودة عالية وفق أحدث المعايير الفنية والهندسية. نسعى لتقديم حلول مبتكرة وموثوقة تلبي احتياجات عملائنا في المشاريع السكنية، التجارية والصناعية.
+
+      تقوم شركتنا على أسس الخبرة والكفاءة، مع فريق عمل مدرّب يمتلك المعرفة الكاملة بأنظمة التأسيسات الكهربائية الحديثة. هدفنا هو تحقيق أعلى مستويات الأمان والكفاءة التشغيلية، مع الالتزام بمواعيد الإنجاز والدقة في التنفيذ.</p>
+    </section>
+
+    <section id="services" class="reveal">
+      <h2>الخدمات</h2>
+         <div class="services-grid">
+        <div class="svc card">
+          <h3>تأسيسات كاملة</h3>
+          <p>تخطيط وتنفيذ التأسيسات الكهربائية للمباني السكنية والتجارية.</p>
+        </div>
+        <div class="svc card">
+          <h3>لوحات السيطرة والتحكم</h3>
+          <p>تصميم وتركيب لوحات السيطرة والتحكم  وفق المواصفات ومراكز التحكّم.</p>
+        </div>
+        <div class="svc card">
+          <h3>إنارة خارجية وداخلية</h3>
+          <p>حلول إنارة فعّالة من حيث الطاقة وتصميم إنارة احترافي.</p>
+        </div>
+        <div class="svc card">
+          <h3>صيانة وفحص</h3>
+          <p>خدمات صيانة دورية وفحص لحماية الأداء وسلامة الأنظمة.</p>
+          </div>
+         <div class="svc card">
+          <h3>اللواح الشمسية </h3>
+          <p>خدمات تنصيب وصيانة المنظومات الشمسية .</p>
+         </div>
+   <div class="svc card">
+          <h3>أنظمة مراقبة وانذار </h3>
+          <p>خدمات تنصيب انظمة المراقبه واجهزة الانذار.</p>
+        </div>
+   </div>
+        </div>
+      </div>
+    </section>
+      </div>
+    </section>
+
+    <section id="contact" class="card reveal">
+      <h2>تواصل معنا</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>تواصل معنا عبر الهاتف أو عبر صفحاتنا على فيسبوك وإنستغرام. سنرد عليك بأسرع وقت.</p>
+          <div class="socials">
+            <a href="07715131721" title="اتصل">📞 +[07715131721]</a>
+            <a href="https://www.facebook.com/profile.php?id=61579857629157&mibextid=ZbWKwL" title="فيسبوك">📘 فيسبوك</a>
+            <a href="https://www.instagram.com/vltra_iq?igsh=MXU4a2g0cDg4NTdjdA==" title="انستغرام">📸 انستغرام</a>
+          </div>
+              <li>📧 الإيميل: <a href="mhmdm3899@gmail.com">mhmdm3899@gmail.com</a></li>
+
+          <p style="color:var(--muted); font-size:13px;">* استبدل الروابط وأرقام الهواتف بالمعلومات الحقيقية لشركتكم.</p>
+        </div>
+
+        <div>
+          <form onsubmit="submitForm(event)">
+            <label>الاسم</label>
+            <input type="text" id="name" placeholder="اسمك" required>
+            <label>الهاتف أو الإيميل</label>
+            <input type="text" id="contactinfo" placeholder="هاتف أو ايميل" required>
+            <label>الرسالة</label>
+            <textarea id="message" rows="5" placeholder="كيف نقدر نساعدك؟" required></textarea>
+            <button type="submit">أرسل</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> VOLTRA iQ - جميع الحقوق محفوظة</small>
+    </footer>
+  </main>
+
+  <a class="float-phone" href="#contact">اتصل الآن</a>
+
+  <script>
+    // smooth reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+    }, {threshold:0.12});
+    reveals.forEach(r=>obs.observe(r));
+
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    });
+
+    // form (no backend) - demo
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contactinfo = document.getElementById('contactinfo').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!contactinfo||!message) return alert('يرجى تعبئة جميع الحقول');
+      alert('تم استلام رسالتك — مثال تجريبي (لا يوجد خادم).\n\nالاسم: '+name+'\nجهة الاتصال: '+contactinfo);
+      e.target.reset?.();
+    }
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
